@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: OAuth2-Authentication-with-Spring-and-Github
+    # Application name → useful for logging, monitoring, and identification.
+
+  security:
+    oauth2:
+      client:
+        registration:
+          github:
+            client-id: yourGitHubClientId
+            # Replace with your GitHub OAuth App's Client ID.
+            client-secret: yourGitHubSecret
+            # Replace with your GitHub OAuth App's Client Secret.
+            scope:
+              - read:user   # Allows reading basic user profile info.
+              - user:email  # Allows reading user’s email addresses.
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            # Redirect URI → must match the one configured in GitHub OAuth App.
+            # Example: http://localhost:8080/login/oauth2/code/github
+            client-name: Github
+            # Friendly name for the provider.
+
+          google:
+            client-id: yourGoogleClientId
+            # Replace with your Google OAuth Client ID.
+            client-secret: YourGoogleClientSecret
+            # Replace with your Google OAuth Client Secret.
+            scope:
+              - email    # Grants access to user’s email.
+              - profile  # Grants access to user’s basic profile info.
+
+  datasource:
+    url: jdbc:mysql://avnadmin:password@mysql-3e656638-kuldeep019236-9fcb.g.aivencloud.com:11223/oAuth2Authentication?createDatabaseIfNotExist=true&ssl-mode=REQUIRED
+    # JDBC URL → connects to MySQL database hosted on Aiven Cloud.
+    # "createDatabaseIfNotExist=true" → auto-creates DB if missing.
+    # "ssl-mode=REQUIRED" → ensures secure connection.
+    username: avnadmin
+    # Database username.
+    password: password
+    # Database password (replace with secure value).
+  jpa:
+    hibernate:
+      ddl-auto: update # Automatically creates the UserInfo table
+      # Hibernate auto DDL → "update" creates/updates tables automatically.
+      # Ensures UserInfo entity is mapped to DB table without manual SQL.
+    show-sql: true
+    # Logs SQL queries in console → useful for debugging.
+

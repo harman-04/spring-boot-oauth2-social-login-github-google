@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Welcome</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body { background-color: #f0f2f5; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .navbar { background-color: #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.08); }
+        .profile-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-top: 50px;
+            border: none;
+        }
+        .profile-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 120px;
+        }
+        .avatar-img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 6px solid white;
+            margin-top: -65px;
+            object-fit: cover;
+            background-color: #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .provider-badge {
+            font-size: 0.85rem;
+            padding: 6px 15px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-primary" href="#">
+            <i class="fa-solid fa-code me-2"></i>OAuthApp
+        </a>
+        <form th:action="@{/logout}" method="post" class="ms-auto">
+            <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3">
+                <i class="fa-solid fa-right-from-bracket me-1"></i> Logout
+            </button>
+        </form>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="profile-card text-center pb-5">
+                <div class="profile-header"></div>
+                <img th:src="${avatar}" class="avatar-img" alt="User Avatar">
+
+                <div class="mt-3 px-4">
+                    <div class="mb-2">
+                        <span th:if="${provider == 'github'}" class="provider-badge bg-dark text-white">
+                            <i class="fa-brands fa-github me-2"></i> Logged in via GitHub
+                        </span>
+                        <span th:if="${provider == 'google'}" class="provider-badge border text-secondary">
+                            <i class="fa-brands fa-google text-danger me-2"></i> Logged in via Google
+                        </span>
+                    </div>
+
+                    <h2 class="fw-bold mb-1">
+                        Welcome, <span th:text="${name}" class="text-primary">User</span>!
+                    </h2>
+                    <p class="text-muted">Your authentication was successful.</p>
+                </div>
+
+                <div class="mt-4 px-4">
+                    <div class="p-3 bg-light rounded-4 d-flex align-items-center justify-content-center">
+                        <i class="fa-solid fa-circle-check text-success fa-lg me-2"></i>
+                        <span class="fw-medium">Account Status: <strong>Verified</strong></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
